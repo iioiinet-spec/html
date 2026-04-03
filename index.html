@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HTML 태그/속성 대부분을 한 번에 훑어보는 예제">
+  <meta name="theme-color" content="#ffffff">
+  <title>HTML 문법 올인원 예제</title>
+
+  <base href="./">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='24'%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://example.com">
+
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5; margin: 0; }
+    header, footer { padding: 16px; border-bottom: 1px solid #8884; }
+    main { padding: 16px; max-width: 980px; margin: 0 auto; }
+    nav a { margin-right: 10px; }
+    section { padding: 16px; border: 1px solid #8884; border-radius: 12px; margin: 16px 0; }
+    code, kbd { padding: 2px 6px; border-radius: 6px; background: #8882; }
+    pre { padding: 12px; border-radius: 12px; background: #8882; overflow: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #8886; padding: 8px; }
+    figure { margin: 0; }
+    figcaption { opacity: 0.8; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .note { background: #ffe08a33; padding: 12px; border-radius: 12px; }
+    .sr-only { position: absolute; left: -9999px; }
+  </style>
+</head>
+
+<body>
+  <a class="sr-only" href="#content">본문으로 바로가기</a>
+
+  <header>
+    <h1>HTML 올인원 예제</h1>
+    <p>
+      이 페이지는 <strong>HTML 마크업 문법</strong>을 최대한 많이 한 파일에 모은 예시야.
+      <em>구조(semantic)</em>와 <u>가독성</u>을 같이 봐.
+    </p>
+
+    <nav aria-label="메인 메뉴">
+      <a href="#text">텍스트</a>
+      <a href="#list">리스트/표</a>
+      <a href="#media">미디어</a>
+      <a href="#form">폼</a>
+      <a href="#etc">기타</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section id="text">
+      <h2>1) 텍스트/인라인 태그</h2>
+
+      <p>
+        여기는 문단 <code>&lt;p&gt;</code>.  
+        <strong>중요</strong>, <em>강조</em>, <small>작게</small>, <s>취소선</s>, <mark>형광펜</mark>,
+        <abbr title="HyperText Markup Language">HTML</abbr>,
+        <cite>출처 표시(cite)</cite>,
+        <span title="span은 의미 없는 범위">span</span> 예시.
+      </p>
+
+      <p>
+        위 첨자: x<sup>2</sup>, 아래 첨자: H<sub>2</sub>O,
+        시간: <time datetime="2026-02-27">2026-02-27</time>
+      </p>
+
+      <blockquote cite="https://example.com">
+        <p>블록 인용문: “마크업은 의미를 표현한다.”</p>
+      </blockquote>
+
+      <p>짧은 인용: <q>인용문(q)</q></p>
+
+      <details>
+        <summary>접었다 펼치는 내용(details/summary)</summary>
+        <p class="note">
+          여기 안에는 추가 설명을 넣을 수 있어.  
+          <b>b는 굵게(의미 약함)</b>, <i>i는 기울임(의미 약함)</i>
+        </p>
+      </details>
+
+      <h3>코드 표현</h3>
+      <pre><code>#include &lt;stdio.h&gt;
+int main(void){
+  printf("Hello HTML!\n");
+  return 0;
+}</code></pre>
+
+      <p>
+        키 입력: <kbd>Ctrl</kbd> + <kbd>S</kbd> 로 저장해봐.
+        변수: <var>n</var>, 샘플 출력: <samp>Hello</samp>
+      </p>
+
+      <hr>
+      <p>구분선(<code>&lt;hr&gt;</code>) 아래 줄바꿈(<code>&lt;br&gt;</code>) 예시<br>이 줄은 다음 줄이야.</p>
+
+      <ruby>
+        漢字 <rt>かんじ</rt>
+      </ruby>
+    </section>
+
+    <section id="list">
+      <h2>2) 리스트 + 표</h2>
+
+      <div class="grid">
+        <div>
+          <h3>순서 없는 목록(ul)</h3>
+          <ul>
+            <li>사과</li>
+            <li>바나나</li>
+            <li>딸기</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>순서 있는 목록(ol)</h3>
+          <ol start="3" reversed>
+            <li>셋</li>
+            <li>둘</li>
+            <li>하나</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>설명 목록(dl)</h3>
+      <dl>
+        <dt>HTML</dt>
+        <dd>웹 문서의 구조를 표현하는 마크업 언어</dd>
+        <dt>CSS</dt>
+        <dd>모양(스타일)을 꾸미는 언어</dd>
+      </dl>
+
+      <h3>표(table)</h3>
+      <table>
+        <caption>간단 성적표</caption>
+        <thead>
+          <tr>
+            <th scope="col">이름</th>
+            <th scope="col">점수</th>
+            <th scope="col">비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">민수</th>
+            <td>92</td>
+            <td rowspan="2">우수</td>
+          </tr>
+          <tr>
+            <th scope="row">영희</th>
+            <td>95</td>
+          </tr>
+          <tr>
+            <th scope="row">철수</th>
+            <td colspan="2">결석</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">평균</th>
+            <td colspan="2">93.5</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section id="media">
+      <h2>3) 링크 + 이미지 + 미디어</h2>
+
+      <p>
+        링크:
+        <a href="https://example.com" target="_blank" rel="noopener noreferrer">
+          새 창으로 열기
+        </a>
+        /
+        <a href="#form">폼 섹션으로 이동</a>
+      </p>
+
+      <figure>
+        <picture>
+          <source type="image/svg+xml"
+            srcset="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='180'%3E%3Crect width='100%25' height='100%25' fill='%23cce'/%3E%3Ctext x='24' y='105' font-size='42'%3EHTML%20Picture%20Example%3C/text%3E%3C/svg%3E">
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='180'%3E%3Crect width='100%25' height='100%25' fill='%23ddd'/%3E%3Ctext x='24' y='105' font-size='42'%3EIMG%20Fallback%3C/text%3E%3C/svg%3E"
+            alt="예시 이미지(SVG 데이터 URI)">
+        </picture>
+        <figcaption>figure/picture/source/img + alt 예시</figcaption>
+      </figure>
+
+      <h3>오디오(데모: 컨트롤만)</h3>
+      <audio controls preload="none">
+        <source src="demo.mp3" type="audio/mpeg">
+        <p>오디오를 지원하지 않는 브라우저입니다.</p>
+      </audio>
+
+      <h3>비디오(데모: 컨트롤만)</h3>
+      <video controls width="480" preload="none">
+        <source src="demo.mp4" type="video/mp4">
+        <track kind="captions" srclang="ko" label="Korean" src="demo.vtt" default>
+        <p>비디오를 지원하지 않는 브라우저입니다.</p>
+      </video>
+
+      <h3>iframe(임베드)</h3>
+      <iframe
+        title="예시 프레임"
+        srcdoc="<!doctype html><html><body><h4>iframe srcdoc</h4><p>이 안은 별도 문서처럼 보임</p></body></html>"
+        width="100%"
+        height="120">
+      </iframe>
+    </section>
+
+    <section id="form">
+      <h2>4) 폼(form) 요소 거의 다 모음</h2>
+
+      <form action="#" method="post" autocomplete="on">
+        <fieldset>
+          <legend>기본 입력</legend>
+
+          <p>
+            <label for="name">이름</label><br>
+            <input id="name" name="name" type="text" placeholder="홍길동" required minlength="2" maxlength="20">
+          </p>
+
+          <p>
+            <label for="email">이메일</label><br>
+            <input id="email" name="email" type="email" placeholder="name@example.com">
+          </p>
+
+          <p>
+            <label for="pw">비밀번호</label><br>
+            <input id="pw" name="pw" type="password" minlength="4">
+          </p>
+
+          <p>
+            <label for="age">나이(숫자)</label><br>
+            <input id="age" name="age" type="number" min="0" max="120" step="1" value="20">
+          </p>
+
+          <p>
+            <label for="date">날짜</label><br>
+            <input id="date" name="date" type="date">
+          </p>
+
+          <p>
+            <label for="color">색상</label><br>
+            <input id="color" name="color" type="color" value="#3366ff">
+          </p>
+
+          <p>
+            <label for="range">범위(range)</label><br>
+            <input id="range" name="range" type="range" min="0" max="100" value="30">
+          </p>
+
+          <p>
+            <label for="file">파일</label><br>
+            <input id="file" name="file" type="file" accept="image/*">
+          </p>
+
+          <p>
+            <label for="bio">자기소개(textarea)</label><br>
+            <textarea id="bio" name="bio" rows="4" cols="40" placeholder="간단히 적어줘"></textarea>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>선택/체크</legend>
+
+          <p>라디오(radio)</p>
+          <label><input type="radio" name="grade" value="beginner" checked> 초급</label>
+          <label><input type="radio" name="grade" value="intermediate"> 중급</label>
+          <label><input type="radio" name="grade" value="advanced"> 고급</label>
+
+          <p>체크박스(checkbox)</p>
+          <label><input type="checkbox" name="agree1" required> 약관 동의(필수)</label><br>
+          <label><input type="checkbox" name="agree2"> 뉴스레터 수신</label>
+
+          <p>
+            <label for="job">직업(select/optgroup)</label><br>
+            <select id="job" name="job">
+              <optgroup label="학생">
+                <option value="elem">초등</option>
+                <option value="mid">중등</option>
+                <option value="high">고등</option>
+              </optgroup>
+              <optgroup label="성인">
+                <option value="uni">대학생</option>
+                <option value="worker">직장인</option>
+              </optgroup>
+            </select>
+          </p>
+
+          <p>
+            <label for="city">도시(datalist)</label><br>
+            <input id="city" name="city" list="city-list" placeholder="서울">
+            <datalist id="city-list">
+              <option value="서울"></option>
+              <option value="부산"></option>
+              <option value="대구"></option>
+              <option value="광주"></option>
+              <option value="대전"></option>
+            </datalist>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>상태 표시</legend>
+          <p>
+            <label for="progress">진행률(progress)</label><br>
+            <progress id="progress" value="40" max="100">40%</progress>
+          </p>
+          <p>
+            <label for="meter">측정(meter)</label><br>
+            <meter id="meter" min="0" max="10" low="3" high="7" optimum="8" value="6">6/10</meter>
+          </p>
+          <p>
+            <output name="result">output(출력 자리)</output>
+          </p>
+        </fieldset>
+
+        <p>
+          <button type="submit">제출</button>
+          <button type="reset">초기화</button>
+          <button type="button" onclick="alert('버튼 클릭!')">그냥 버튼</button>
+        </p>
+      </form>
+    </section>
+
+    <section id="etc">
+      <h2>5) 기타 태그</h2>
+
+      <h3>SVG</h3>
+      <svg width="240" height="80" role="img" aria-label="간단 SVG">
+        <rect x="10" y="10" width="220" height="60" rx="12"></rect>
+        <text x="28" y="55" font-size="24">SVG 텍스트</text>
+      </svg>
+
+      <h3>canvas(그림판 자리)</h3>
+      <canvas id="cv" width="260" height="90">캔버스를 지원하지 않습니다.</canvas>
+
+      <template id="tpl">
+        <p>이 문장은 template 안이라서 바로 보이지 않아.</p>
+      </template>
+
+      <noscript>
+        <p class="note">자바스크립트가 꺼져 있으면 일부 기능이 동작하지 않을 수 있어.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer>
+    <address>
+      문의: <a href="mailto:iioii@seyoung.com">iioii@seyoung.com</a>
+    </address>
+    <p>© <time datetime="2026">2026</time> HTML Demo 세영코딩연구소 ph.D KIM</p>
+  </footer>
+
+  <script>
+    // canvas에 간단히 그림 그리기
+    const c = document.getElementById('cv');
+    const ctx = c.getContext('2d');
+    ctx.fillRect(10, 10, 120, 60);
+    ctx.clearRect(30, 25, 80, 30);
+    ctx.fillText('Canvas!', 150, 50);
+  </script>
+</body>
+</html>
